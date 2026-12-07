@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Camila ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;text-align:center;
+ font-family:'Trebuchet MS',sans-serif;
+ color:#a43d6d;
+ background:linear-gradient(140deg,#ffd6e8,#fff4f8,#ffc1dc);
+ overflow-x:hidden
+}
+main{max-width:520px;margin:auto;padding:15px}
+.card{
+ background:#fffafd;
+ border:3px solid white;
+ border-radius:28px;
+ padding:23px 17px;
+ margin:20px 0;
+ box-shadow:0 8px 25px #d85d9530
+}
+h1{color:#e64d91;font-size:32px}
+h2{color:#dc6094}
+p{font-size:17px;line-height:1.8}
+button{
+ background:#eb6399;color:white;border:0;
+ border-radius:30px;padding:14px 22px;
+ font-size:16px;margin:9px
+}
+.art{width:180px;max-width:75%;margin:12px auto}
+.letter{
+ background:#fff0f6;border:2px dashed #ed9bbc;
+ border-radius:20px;padding:15px;margin-top:15px
+}
+.hidden{display:none}
+.heart{
+ position:fixed;bottom:-30px;
+ animation:up 7s linear forwards;
+ pointer-events:none;z-index:-1
+}
+@keyframes up{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="card">
+ <div class="art">
+ <svg viewBox="0 0 200 180" width="100%">
+ <path d="M95 42 Q45 -5 35 35 Q30 62 95 65Z" fill="#ef5595" stroke="#c63b78" stroke-width="4"/>
+ <path d="M105 42 Q155 -5 165 35 Q170 62 105 65Z" fill="#ef5595" stroke="#c63b78" stroke-width="4"/>
+ <circle cx="100" cy="92" r="66" fill="white" stroke="#e9a2bc" stroke-width="3"/>
+ <ellipse cx="75" cy="88" rx="5" ry="8"/>
+ <ellipse cx="125" cy="88" rx="5" ry="8"/>
+ <path d="M92 108 Q100 115 108 108" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="62" cy="105" rx="10" ry="5" fill="#ffb3ca"/>
+ <ellipse cx="138" cy="105" rx="10" ry="5" fill="#ffb3ca"/>
+ <path d="M140 48 Q155 30 168 48 Q175 62 155 66Z" fill="#ff5b9c"/>
+ </svg>
+ </div>
+ <h1>LUIS ❤️ CAMILA</h1>
+ <h2>Una sorpresa para mi niña hermosa 🎀</h2>
+ <p>Hice este pequeño mundo pensando en ti, Cami. 💗</p>
+ <button onclick="document.getElementById('carta').scrollIntoView({behavior:'smooth'})">Abrir sorpresa 💌</button>
+</div>
+
+<div class="card" id="carta">
+ <div style="font-size:55px">💌🎀</div>
+ <h2>Una carta para ti</h2>
+ <p>Hay algo que quiero decirte desde mi corazón...</p>
+ <button onclick="document.getElementById('contenido').classList.toggle('hidden')">Abrir mi cartita ❤️</button>
+ <div id="contenido" class="letter hidden">
+ <p>
+ Mi Cami hermosa: 💗
+ <br><br>
+ Quiero que sepas que eres una persona muy especial para mí.
+ Me encanta compartir momentos contigo y tenerte en mi vida.
+ <br><br>
+ Quiero que construyamos una historia bonita, con confianza,
+ respeto, cariño y muchas sonrisas.
+ <br><br>
+ Todavía tenemos muchos recuerdos por crear y me hace ilusión
+ imaginar todos esos momentos contigo.
+ <br><br>
+ Nunca dudes de lo mucho que te quiero.
+ <br><br>
+ Con todo mi corazoncito, Luis. ❤️
+ </p>
+ </div>
+</div>
+
+<div class="card">
+ <div style="font-size:65px">🎀🌷🎀</div>
+ <h2>Mis mensajitos para ti</h2>
+ <p id="mensaje">Tengo algo bonito que decirte...</p>
+ <button onclick="nuevo()">Descubrir otro mensaje 💕</button>
+</div>
+
+<div class="card">
+ <div style="font-size:65px">🧸💗</div>
+ <h2>Un pequeño deseo</h2>
+ <p>Deseo que nunca nos falten motivos para sonreír y que podamos crear recuerdos preciosos juntos.</p>
+</div>
+
+<div class="card">
+ <div style="font-size:60px">💝🎀</div>
+ <h2>Mi última sorpresa</h2>
+ <p>Camila, hay una personita que te quiere muchísimo...</p>
+ <button onclick="final()">Descubrir quién es ❤️</button>
+ <div id="fin" class="hidden">
+ <h1>¡ES LUIS! ❤️</h1>
+ <p>Camila, te quiero con todo mi corazoncito. Eres muy especial para mí. 💗</p>
+ <div style="font-size:55px">🎀💖🌷</div>
+ </div>
+</div>
+
+<footer>Hecho con cariño por Luis para Camila ❤️</footer>
+</main>
+
+<script>
+const mensajes=[
+"Camila, eres una personita muy especial para mí. 💗",
+"Quiero verte sonreír muchísimas veces. 🌷",
+"Me hace ilusión crear recuerdos contigo. 🎀",
+"Gracias por ser parte de mi vida. ❤️",
+"Te mando un millón de corazoncitos. 💕",
+"Quiero demostrarte mi cariño cada día. 💝"
+];
+function nuevo(){
+ document.getElementById('mensaje').textContent=
+ mensajes[Math.floor(Math.random()*mensajes.length)];
+}
+function final(){
+ document.getElementById('fin').classList.remove('hidden');
+}
+setInterval(()=>{
+ let h=document.createElement('div');
+ h.className='heart';
+ h.textContent=['💗','💕','🎀','🌸','💖'][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(18+Math.random()*18)+'px';
+ h.style.animationDuration=(5+Math.random()*5)+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+},650);
+</script>
+</body>
+  </html>
+  
